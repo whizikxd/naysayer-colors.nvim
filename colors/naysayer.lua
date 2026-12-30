@@ -1,7 +1,8 @@
 -- nvim theme inspired by Jonathan Blow emacs theme
 -- color palette
 local p = {
-  teal = "#062329",
+  teal = "#061311",
+  cursorline = "#132C29",
   lteal = "#7AD0C6",
   blue = "#0000FF",
   lblue = "#ADD8E6",
@@ -11,6 +12,7 @@ local p = {
   dgreen = "#2EC09C", -- Dark green
   lgreen = "#44B340", -- Lighter green
   mgreen = "#8CDE94", -- Mid green??
+  brace = "#98EBA0", -- Braces [] {} () <>
   darkgrey1 = "#4F5258", -- NvimDarkGrey4
   darkgrey2 = "#2C2E33", -- NvimDarkGrey3
   white = "#FFFFFF",
@@ -18,6 +20,7 @@ local p = {
   red = "#D64C42",
   lred = "#FFBBBB",
   lcyan = "#8CF8F7",
+  mint = "#32D4AC", -- Cursor and string color
 }
 
 local groups = {
@@ -34,7 +37,7 @@ local groups = {
   ["Normal"] = { fg = p.gold, bg = p.teal },
   ["NormalFloat"] = { link = "Normal" },
   ["NormalNC"] = { link = "Normal" },
-  ["CursorLine"] = { bg = p.darkgrey2 },
+  ["CursorLine"] = { bg = p.cursorline },
   ["CursorColumn"] = { link = "CursorLine" },
   ["TabLineFill"] = { fg = p.gold, bg = p.teal },
   ["TabLineSel"] = { fg = p.teal, bg = p.gold },
@@ -69,10 +72,14 @@ local groups = {
  --  ["SignColumn"] = { },
  --  ["Folded"] = { },
  --  ["FoldColumn"] = { },
-  ["Cursor"] = { link = "NaysayerGold" },
+  ["Cursor"] = { fg = p.mint },
   ["vCursor"] = { link = "Cursor" },
   ["iCursor"] = { link = "Cursor" },
   ["lCursor"] = { link = "Cursor" },
+  -- Remove the blue highlight shown on symbols under the cursor (LSP reference)
+  ["LspReferenceText"] = {},
+  ["LspReferenceRead"] = { link = "LspReferenceText" },
+  ["LspReferenceWrite"] = { link = "LspReferenceText" },
   ["Special"] = { link = "NaysayerDGreen" },
   ["Comment"] = { link = "NaysayerLGreen" },
  --  ["Todo"] = { },
@@ -93,8 +100,8 @@ local groups = {
   ["Macro"] = { link = "NaysayerMGreen" },
   ["PreCondit"] = { link = "NaysayerMGreen" },
   ["Constant"] = { link = "NaysayerLTeal" },
-  ["Character"] = { link = "NaysayerDGreen" },
-  ["String"] = { link = "NaysayerDGreen" },
+  ["Character"] = { link = "String" },
+  ["String"] = { fg = p.mint },
   ["Boolean"] = { link = "Constant" },
   ["Number"] = { link = "Constant" },
   ["Float"] = { link = "Constant" },
@@ -125,7 +132,7 @@ local groups = {
  --  ["SpellLocal"] = { },
  --  ["SpellRare"] = { },
   ["Whitespace"] = { link = "NaysayerDGrey1" },
-  ["Delimiter"] = { link = "NaysayerGold" },
+  ["Delimiter"] = { fg = p.brace },
  --  ["EndOfBuffer"] = { },
   ["DiagnosticError"] = { fg = p.red },
   ["DiagnosticSignError"] = { link = "DiagnosticError" },
@@ -162,14 +169,14 @@ local groups = {
   ["javaScriptFunction"] = { link = "NaysayerWhite" },
   ["javaScriptIdentifier"] = { link = "NaysayerWhite" },
 
-  ["rubyStringDelimiter"] = { link = "NaysayerDGreen" },
+  ["rubyStringDelimiter"] = { link = "String" },
 
   ["zigVarDecl"] = { link = "Keyword" },
   ["zigDummyVariable"] = { link = "NaysayerGold" },
 
   ["kConfigHelpText"] = { link = "NaysayerGold" },
 
-  ["shQuote"] = { link = "NaysayerDGreen" },
+  ["shQuote"] = { link = "String" },
   ["shStatement"] = { link = "NaysayerGold" },
   ["shTestOpr"] = { link = "NaysayerGold" },
   -- ["shDerefSimple"] = { link = "NaysayerGold" },
@@ -195,9 +202,9 @@ local groups = {
   ["@variable.parameter"] = { link = "Variable" },
   ["@variable.parameter.builtin"] = { link = "Variable" },
   ["@variable.member"] = { link = "Variable" },
-  ["@punctuation.delimiter"] = { link = "NaysayerGold" },
-  ["@punctuation.bracket"] = { link = "NaysayerGold" },
-  ["@punctuation.special"] = { link = "NaysayerGold" },
+  ["@punctuation.delimiter"] = { fg = p.brace },
+  ["@punctuation.bracket"] = { fg = p.brace },
+  ["@punctuation.special"] = { fg = p.brace },
   ["@constructor"] = { link = "NaysayerGold" },
   ["@comment"] = { link = "Comment" },
   ["@comment.documentation"] = { link = "Comment" },
